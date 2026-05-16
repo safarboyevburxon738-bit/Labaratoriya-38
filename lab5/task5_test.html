@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Topshiriq 5 – REST API Test</title>
+    <style>
+        body { font-family: Arial; max-width: 750px; margin: 40px auto; padding: 0 16px; }
+        h1 { color: #1F5C99; }
+        h3 { color: #333; border-bottom: 2px solid #e3f2fd; padding-bottom: 6px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; font-weight: bold; margin-right: 8px; margin-bottom: 8px; }
+        .btn-blue  { background: #1F5C99; color: #fff; }
+        .btn-green { background: #2e7d32; color: #fff; }
+        .btn-red   { background: #c62828; color: #fff; }
+        .btn-orange{ background: #e65100; color: #fff; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; min-height: 48px; }
+        .section { background: #f5f8ff; padding: 16px 20px; border-radius: 8px; margin-bottom: 20px; }
+        input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-right: 6px; margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+<h1>REST API – Test Sahifasi</h1>
+<p>API URL: <code>task5.php</code></p>
+
+<div class="section">
+    <h3>GET – Barcha foydalanuvchilar</h3>
+    <button class="btn btn-blue" onclick="req('GET', 'task5.php', null, 'r1')">Barcha foydalanuvchilar (GET)</button>
+    <pre id="r1">Natija bu yerda ko'rinadi...</pre>
+</div>
+
+<div class="section">
+    <h3>GET – ID bo'yicha bitta foydalanuvchi</h3>
+    <input type="number" id="get_id" value="1" min="1" style="width:80px">
+    <button class="btn btn-blue" onclick="req('GET', 'task5.php?id=' + document.getElementById('get_id').value, null, 'r2')">ID bo'yicha olish (GET)</button>
+    <pre id="r2">Natija bu yerda ko'rinadi...</pre>
+</div>
+
+<div class="section">
+    <h3>POST – Yangi foydalanuvchi qo'shish</h3>
+    <input type="text" id="post_name" placeholder="Ism" value="Kamol Nazarov">
+    <input type="email" id="post_email" placeholder="Email" value="kamol@mail.com">
+    <input type="number" id="post_age" placeholder="Yosh" value="24" style="width:80px">
+    <br>
+    <button class="btn btn-green" onclick="addUser()">Yangi qo'shish (POST)</button>
+    <pre id="r3">Natija bu yerda ko'rinadi...</pre>
+</div>
+
+<div class="section">
+    <h3>DELETE – Foydalanuvchini o'chirish</h3>
+    <input type="number" id="del_id" value="1" min="1" style="width:80px">
+    <button class="btn btn-red" onclick="req('DELETE', 'task5.php?id=' + document.getElementById('del_id').value, null, 'r4')">O'chirish (DELETE)</button>
+    <pre id="r4">Natija bu yerda ko'rinadi...</pre>
+</div>
+
+<script>
+async function req(method, url, body, resultId) {
+    const el = document.getElementById(resultId);
+    el.textContent = 'Yuklanmoqda...';
+    try {
+        const opts = { method, headers: { 'Content-Type': 'application/json' } };
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(url, opts);
+        const data = await res.json();
+        el.textContent = 'HTTP ' + res.status + '\n\n' + JSON.stringify(data, null, 2);
+    } catch (e) {
+        el.textContent = 'Xato: ' + e.message;
+    }
+}
+
+function addUser() {
+    const body = {
+        name:  document.getElementById('post_name').value,
+        email: document.getElementById('post_email').value,
+        age:   parseInt(document.getElementById('post_age').value),
+    };
+    req('POST', 'task5.php', body, 'r3');
+}
+</script>
+</body>
+</html>
